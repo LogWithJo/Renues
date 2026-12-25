@@ -1,0 +1,14 @@
+permissions:
+  '@tanstack/react-router':
+    skills: [migrate-from-react-router, react-router, router-query]
+  '@tanstack/router-plugin':
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .codex/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills

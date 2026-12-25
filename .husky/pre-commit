@@ -1,0 +1,7 @@
+pnpm exec lint-staged
+
+
+# Refresh Graphify when available; never block a commit.
+if command -v graphify >/dev/null 2>&1; then
+  graphify update . >/dev/null 2>&1 || true
+fi

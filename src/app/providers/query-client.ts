@@ -1,0 +1,25 @@
+import i18n from '@/shared/config/i18n';
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { normalizeError, reportError } from '@/shared/lib/errors';
+
+function notify(error: unknown, query?: { state: { data: unknown } }) {
+  const normalized = reportError(error);
+  if (query?.state.data !== undefined) {
+    toast.error(i18n.t(normalized.messageKey), { id: 'global-error' });
+  }
+}
+
+export const queryClient = new QueryClient({
+  queryCache: new QueryCache({
+    onError: (error, query) => notify(error, query),
+  }),
+  mutationCache: new MutationCache({ onError: (error) => notify(error) }),
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: (failureCount, error) =>
+        normalizeError(error).retryable && failureCount < 2,
+    },
+  },
+});

@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "Home",
+    "settings": "Settings",
+    "dashboard": "Dashboard",
+    "workspace": "Workspace",
+    "english": "English"
+  },
+  "auth": {
+    "signOut": "Signout",
+    "error": "Sign-in failed. Please try again.",
+    "continueWith": "Continue with {{provider}}"
+  },
+  "settings": {
+    "profile": "Profile",
+    "theme": "Theme",
+    "language": "Language",
+    "themes": { "light": "Light", "dark": "Dark", "system": "System" }
+  },
+  "states": {
+    "loading": "Loading",
+    "close": "Close",
+    "toggleSidebar": "Toggle sidebar",
+    "sidebarTitle": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "notFound": "Page not found",
+    "goHome": "Go home",
+    "demoTitle": "Route state demos",
+    "demo": {
+      "pending": "Pending",
+      "error": "Error",
+      "notFound": "Not found"
+    }
+  },
+  "dashboard": { "title": "Dashboard" },
+  "errors": {
+    "permission": "You don't have permission to do that.",
+    "authentication": "Your session has expired. Please sign in again.",
+    "validation": "Check the information and try again.",
+    "notFound": "The requested item wasn't found.",
+    "network": "Connection problem. Check your internet and try again.",
+    "temporary": "A temporary problem occurred. Please try again.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "app": { "offline": "You're offline. Some features may be unavailable." }
+}
