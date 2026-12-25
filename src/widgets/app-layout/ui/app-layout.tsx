@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
 import {
+  CalendarDays,
   ChevronUp,
   CreditCard,
   Home,
   LogOut,
+  Plus,
   Settings,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +15,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getSession } from '@/shared/api/auth';
 import { navItems } from '@/shared/config/navigation';
 import { Button } from '@/shared/ui/button';
+import { Badge } from '@/shared/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import {
   Sidebar,
@@ -28,6 +31,12 @@ import {
   useSidebar,
 } from '@/shared/ui/sidebar';
 import { TooltipProvider } from '@/shared/ui/tooltip';
+import { CreateSubscriptionModal } from '@/features/subscriptions/ui/create-subscription-modal';
+import { useUserSettings } from '@/entities/user-settings/model/queries';
+import { cycleWindow } from '@/entities/subscription/lib/math';
+
+const formatHeaderDate = (date: Date) =>
+  date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 function AppSidebar() {
   const { t, i18n } = useTranslation();
@@ -52,7 +61,7 @@ function AppSidebar() {
     >
       <div className="flex h-16 items-center gap-3 border-b border-sidebar-border/60 px-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground shadow-sm group-data-[collapsible=icon]:size-8">
-          N
+          S
         </div>
         <div className="min-w-0 group-data-[collapsible=icon]:hidden">
           <p className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
@@ -69,7 +78,7 @@ function AppSidebar() {
             {navItems.map((item) => (
               <SidebarMenuItem key={item.to}>
                 <SidebarMenuButton
-                  className="h-10 gap-3 px-3 text-sm font-medium"
+                  className="h-10 gap-3 rounded-lg border-0 px-3 text-sm font-medium text-muted-foreground hover:text-foreground data-[active=true]:border-0 data-[active=true]:bg-primary/15 data-[active=true]:text-primary data-[active=true]:ring-0 data-[active=true]:shadow-none"
                   isActive={pathname === item.to}
                   render={
                     <Link to={item.to} onClick={() => setOpenMobile(false)} />
@@ -142,13 +151,45 @@ function AppSidebar() {
 }
 
 export function AppLayout({ children }: { children: ReactNode }) {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const { t } = useTranslation();
+  const { data: settings } = useUserSettings();
+  const isDashboard = pathname === '/dashboard';
+  const cycle = cycleWindow(settings?.monthly_reset_day ?? 1);
+
   return (
     <TooltipProvider>
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset>
-          <header className="flex h-14 items-center border-b px-4">
+          <header className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-2">
             <SidebarTrigger />
+            {isDashboard && (
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <h1 className="truncate text-lg font-semibold">{t('dashboard.title')}</h1>
+                  <p className="truncate text-sm text-muted-foreground">{t('dashboard.subtitle')}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Badge
+                    variant="secondary"
+                    className="cursor-pointer border border-border/50 transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                    render={<Link to="/settings" />}
+                  >
+                    <CalendarDays data-icon="inline-start" />
+                    {t('dashboard.cycle')}: {formatHeaderDate(cycle.start)} - {formatHeaderDate(cycle.end)}
+                  </Badge>
+                  <CreateSubscriptionModal
+                    trigger={
+                      <Button size="sm">
+                        <Plus data-icon="inline-start" />
+                        {t('subscriptions.add')}
+                      </Button>
+                    }
+                  />
+                </div>
+              </div>
+            )}
           </header>
           <div className="p-4">{children}</div>
         </SidebarInset>

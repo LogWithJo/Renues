@@ -1,2 +1,2 @@
-import { createFileRoute } from '@tanstack/react-router'; import { SubscriptionsPage } from '@/pages/subscriptions/ui/subscriptions-page';
-export const Route = createFileRoute('/_authenticated/subscriptions')({ component: SubscriptionsPage });
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+export const Route = createFileRoute('/_authenticated/subscriptions')({ component: () => <Outlet /> });

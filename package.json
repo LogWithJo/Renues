@@ -1,8 +1,8 @@
 {
-  "name": "vite-tanstack-fsd-template",
+  "name": "subTracker",
   "type": "module",
   "version": "1.0.0",
-  "description": "Production-ready Vite React TanStack FSD template",
+  "description": "SubTracker is a modern subscription management app that helps users track recurring payments, billing cycles, spending insights, and upcoming charges.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -20,8 +20,25 @@
       "prettier --write"
     ]
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "subscription tracking",
+    "recurring payments",
+    "personal finance",
+    "billing cycles",
+    "spending analytics",
+    "budget insights",
+    "payment reminders",
+    "category breakdowns",
+    "OAuth authentication",
+    "Supabase",
+    "React",
+    "TypeScript",
+    "TanStack Query",
+    "TanStack Router",
+    "Tailwind CSS",
+    "shadcn/ui"
+  ],
+  "author": "Youssef Ashraf (@logwithjo)",
   "license": "MIT",
   "engines": {
     "node": ">=22.19.0",
