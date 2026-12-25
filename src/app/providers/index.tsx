@@ -2,11 +2,12 @@ import { RouterProvider } from '@tanstack/react-router';
 import { QueryClientProviderApp } from './query-client-provider';
 import { router } from './router';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
-import { Toaster } from 'sonner';
+import { Toaster } from '@/shared/ui/sonner';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, AlertDescription } from '@/shared/ui/alert';
 import { reportError } from '@/shared/lib/errors';
+import { ThemeProvider } from 'next-themes';
 
 export function AppProviders() {
   const { i18n, t } = useTranslation();
@@ -55,7 +56,8 @@ export function AppProviders() {
   }, []);
   return (
     <DirectionProvider direction={i18n.dir()}>
-      <QueryClientProviderApp>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <QueryClientProviderApp>
         <Toaster />
         {!online && (
           <Alert role="status">
@@ -63,7 +65,8 @@ export function AppProviders() {
           </Alert>
         )}
         <RouterProvider router={router} />
-      </QueryClientProviderApp>
+        </QueryClientProviderApp>
+      </ThemeProvider>
     </DirectionProvider>
   );
 }

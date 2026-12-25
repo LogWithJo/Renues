@@ -8,11 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
-const languages = { en: 'English', ar: 'العربية' } as const;
-const demoUser = {
-  name: 'Alex Morgan',
-  email: 'alex@example.com',
-};
+const languages = ['en', 'ar'] as const;
 const themeIcons = {
   light: Sun,
   dark: Moon,
@@ -30,8 +26,8 @@ export function SettingsPage() {
   const name: string =
     user?.user_metadata.full_name ??
     user?.user_metadata.user_name ??
-    demoUser.name;
-  const email = user?.email ?? demoUser.email;
+    t('settings.defaultName');
+  const email = user?.email ?? t('settings.defaultEmail');
 
   return (
     <div className="mx-auto grid max-w-2xl gap-5">
@@ -99,7 +95,7 @@ export function SettingsPage() {
           </div>
         </CardHeader>
         <CardContent className="grid w-full gap-2 px-6 py-5 sm:grid-cols-2">
-          {Object.entries(languages).map(([code, label]) => (
+          {languages.map((code) => (
             <Button
               key={code}
               className="w-full justify-center gap-2"
@@ -108,7 +104,7 @@ export function SettingsPage() {
               onClick={() => void i18n.changeLanguage(code)}
             >
               <Languages aria-hidden="true" className="size-4" />
-              {label}
+              {t(`settings.languages.${code}`)}
             </Button>
           ))}
         </CardContent>

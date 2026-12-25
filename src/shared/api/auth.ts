@@ -1,6 +1,18 @@
 import type { AuthProvider } from '../config/auth';
 import { supabase } from './supabase';
 
+export async function getAuthenticatedUser() {
+  if (!supabase) throw new Error('Supabase is not configured');
+  const { data, error } = await supabase.auth.getUser();
+  if (error) throw error;
+  if (!data.user) {
+    const unauthenticated = new Error('Unauthenticated');
+    Object.assign(unauthenticated, { status: 401 });
+    throw unauthenticated;
+  }
+  return data.user;
+}
+
 export async function getSession() {
   if (!supabase) return null;
   const { data } = await supabase.auth.getSession();

@@ -1,10 +1,19 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { ChevronUp, Home, LogOut, Settings, UserRound } from 'lucide-react';
+import {
+  ChevronUp,
+  CreditCard,
+  Home,
+  LogOut,
+  Settings,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { signOut } from '@/shared/api/auth';
+import { useQuery } from '@tanstack/react-query';
+import { getSession } from '@/shared/api/auth';
 import { navItems } from '@/shared/config/navigation';
 import { Button } from '@/shared/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/avatar';
 import {
   Sidebar,
   SidebarContent,
@@ -21,29 +30,33 @@ import {
 import { TooltipProvider } from '@/shared/ui/tooltip';
 
 function AppSidebar() {
-  const APP_NAME = 'Northstar';
-  const DEMO_USER = { name: 'Alex Morgan', email: 'alex@example.com' };
   const { t, i18n } = useTranslation();
+  const { data: session } = useQuery({
+    queryKey: ['session'],
+    queryFn: getSession,
+  });
   const { setOpenMobile } = useSidebar();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const pathname = useLocation({ select: (location) => location.pathname });
   const icons = {
     '/dashboard': Home,
+    '/subscriptions': CreditCard,
     '/settings': Settings,
   } as const;
 
   return (
     <Sidebar
+      collapsible="icon"
       side={i18n.dir() === 'rtl' ? 'right' : 'left'}
       className="border-sidebar-border/60 bg-sidebar"
     >
-      <div className="flex h-16 items-center gap-3 border-b border-sidebar-border/60 px-4">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground shadow-sm">
+      <div className="flex h-16 items-center gap-3 border-b border-sidebar-border/60 px-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground shadow-sm group-data-[collapsible=icon]:size-8">
           N
         </div>
         <div className="min-w-0 group-data-[collapsible=icon]:hidden">
           <p className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
-            {APP_NAME}
+            {t('brand.name')}
           </p>
           <p className="truncate text-xs text-sidebar-foreground/60">
             Workspace
@@ -88,20 +101,33 @@ function AppSidebar() {
             </div>
           )}
           <Button
-            className="h-auto w-full justify-start gap-3 px-2 py-2 text-start"
+            className="h-auto w-full justify-start gap-3 px-2 py-2 text-start group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
             variant="ghost"
             aria-expanded={isUserMenuOpen}
             onClick={() => setIsUserMenuOpen((isOpen) => !isOpen)}
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-sidebar-accent-foreground">
-              <UserRound aria-hidden="true" className="size-4" />
-            </span>
+            <Avatar className="size-8 shrink-0 group-data-[collapsible=icon]:size-9">
+              <AvatarImage
+                src={session?.user.user_metadata.avatar_url}
+                alt={session?.user.user_metadata.full_name ?? t('nav.workspace')}
+              />
+              <AvatarFallback>
+                {(session?.user.user_metadata.full_name ??
+                  session?.user.email ??
+                  'U')
+                  .charAt(0)
+                  .toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
             <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
               <span className="block truncate text-sm font-medium">
-                {DEMO_USER.name}
+                {session?.user.user_metadata.full_name ??
+                  session?.user.user_metadata.user_name ??
+                  session?.user.email ??
+                  t('nav.workspace')}
               </span>
               <span className="block truncate text-xs text-sidebar-foreground/60">
-                {DEMO_USER.email}
+                {session?.user.email ?? ''}
               </span>
             </span>
             <ChevronUp

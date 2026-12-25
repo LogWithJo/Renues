@@ -5,9 +5,9 @@ import { normalizeError, reportError } from '@/shared/lib/errors';
 
 function notify(error: unknown, query?: { state: { data: unknown } }) {
   const normalized = reportError(error);
-  if (query?.state.data !== undefined) {
-    toast.error(i18n.t(normalized.messageKey), { id: 'global-error' });
-  }
+  toast.error(i18n.t(normalized.messageKey), {
+    id: query?.state.data === undefined ? 'global-error-initial' : 'global-error',
+  });
 }
 
 export const queryClient = new QueryClient({
