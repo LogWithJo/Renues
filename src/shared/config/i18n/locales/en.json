@@ -1,8 +1,78 @@
 {
-  "brand": { "name": "Renue" },
+  "brand": { "name": "SubTracker" },
   "landing": {
     "subtitle": "Track recurring subscriptions, monthly spend, and upcoming payments.",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "menu": "Open menu",
+    "eyebrow": "Your recurring spend, finally clear",
+    "headline": "Every subscription. One calm, clear view.",
+    "noCard": "Free to start · No bank account linking",
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works",
+      "security": "Security"
+    },
+    "preview": {
+      "monthly": "Monthly total",
+      "thisMonth": "This month",
+      "progress": "Billing cycle",
+      "active": "Active",
+      "paused": "Paused · excluded"
+    },
+    "features": {
+      "label": "Built for real life",
+      "title": "Stay ahead of every recurring payment.",
+      "body": "Simple tools for a clearer picture of where your money goes.",
+      "currency": {
+        "title": "EGP & USD, together",
+        "body": "Track local and international subscriptions in the currencies you actually use."
+      },
+      "reset": {
+        "title": "Your reset day",
+        "body": "Choose the day your monthly cycle starts, so totals match your routine."
+      },
+      "status": {
+        "title": "Status that makes sense",
+        "body": "Pause without losing history, cancel cleanly, or delete permanently when you are done."
+      },
+      "insights": {
+        "title": "Icons and insights",
+        "body": "Recognizable preset icons and category breakdowns make your spending easy to scan."
+      }
+    },
+    "how": {
+      "label": "Three simple steps",
+      "title": "From sign-in to clarity in minutes.",
+      "body": "No spreadsheets, no setup maze. Just the essentials.",
+      "steps": {
+        "signIn": {
+          "title": "Sign in securely",
+          "body": "Use Google or GitHub OAuth to create your private workspace."
+        },
+        "details": {
+          "title": "Add billing details",
+          "body": "Enter the amount, currency, cycle, and billing day for each subscription."
+        },
+        "analytics": {
+          "title": "Track the big picture",
+          "body": "See monthly totals, upcoming charges, and category insights at a glance."
+        }
+      }
+    },
+    "security": {
+      "title": "Your subscriptions stay yours.",
+      "body": "SubTracker is built around privacy and the minimum data needed to help you stay organized.",
+      "points": {
+        "oauth": "Google & GitHub OAuth",
+        "bank": "No bank linking",
+        "rls": "Supabase RLS isolation"
+      }
+    },
+    "bottom": {
+      "title": "Make recurring spend feel simple.",
+      "body": "Start building a clearer view of your subscriptions today."
+    },
+    "footer": "View on GitHub"
   },
   "nav": {
     "home": "Home",
@@ -13,11 +83,16 @@
     "english": "English"
   },
   "auth": {
+    "welcome": "Welcome back",
+    "subtitle": "Sign in to continue to your workspace.",
+    "secure": "Secure sign in",
     "signOut": "Signout",
     "error": "Sign-in failed. Please try again.",
     "continueWith": "Continue with {{provider}}"
   },
   "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your workspace preferences and account details.",
     "defaultName": "SubTracker user",
     "defaultEmail": "No email available",
     "languages": { "en": "English", "ar": "Arabic" },
@@ -83,6 +158,7 @@
     "currency": "Currency",
     "subtitle": "Keep every recurring payment in one place.",
     "add": "Add subscription",
+    "addShort": "Add",
     "addAnother": "Add another subscription",
     "modalDescription": "Add a recurring payment to your tracker.",
     "iconAndName": "Icon & name",
@@ -104,7 +180,7 @@
     "month": "month",
     "billingDay": "Day {{day}}",
     "next": "Next",
-    "showing": "Showing {{count}} {{status}} subscriptions · Total: EGP {{total}} / month",
+    "showing": "{{count}} {{status}} · Total: EGP {{total}}/mo",
     "sortLabel": "Sort",
     "sort": { "name": "Name", "price": "Price", "next": "Next billing date" },
     "actions": "Subscription actions",

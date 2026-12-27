@@ -118,12 +118,16 @@ function AppSidebar() {
             <Avatar className="size-8 shrink-0 group-data-[collapsible=icon]:size-9">
               <AvatarImage
                 src={session?.user.user_metadata.avatar_url}
-                alt={session?.user.user_metadata.full_name ?? t('nav.workspace')}
+                alt={
+                  session?.user.user_metadata.full_name ?? t('nav.workspace')
+                }
               />
               <AvatarFallback>
-                {(session?.user.user_metadata.full_name ??
+                {(
+                  session?.user.user_metadata.full_name ??
                   session?.user.email ??
-                  'U')
+                  'U'
+                )
                   .charAt(0)
                   .toUpperCase()}
               </AvatarFallback>
@@ -155,43 +159,77 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const { data: settings } = useUserSettings();
   const isDashboard = pathname === '/dashboard';
+  const isSubscriptions = pathname === '/subscriptions';
+  const pageTitle =
+    pathname === '/settings'
+      ? t('settings.title')
+      : pathname === '/subscriptions'
+        ? t('subscriptions.title')
+        : null;
   const cycle = cycleWindow(settings?.monthly_reset_day ?? 1);
 
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <SidebarProvider className="w-full min-w-0 overflow-x-hidden">
         <AppSidebar />
-        <SidebarInset>
-          <header className="flex min-h-14 items-center justify-between gap-4 border-b px-4 py-2">
-            <SidebarTrigger />
+        <SidebarInset className="min-w-0 max-w-full overflow-x-hidden">
+          <header className="flex min-h-14 w-full max-w-full min-w-0 items-center justify-between gap-2 overflow-x-hidden border-b px-4 py-3">
+            <SidebarTrigger className="shrink-0" />
             {isDashboard && (
-              <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+              <div className="flex min-w-0 max-w-full flex-1 items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <h1 className="truncate text-lg font-semibold">{t('dashboard.title')}</h1>
-                  <p className="truncate text-sm text-muted-foreground">{t('dashboard.subtitle')}</p>
+                  <h1 className="hidden truncate text-lg font-semibold sm:block">
+                    {t('dashboard.title')}
+                  </h1>
+                  <p className="hidden truncate text-sm text-muted-foreground sm:block">
+                    {t('dashboard.subtitle')}
+                  </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <Badge
                     variant="secondary"
-                    className="cursor-pointer border border-border/50 transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                    className="min-w-0 max-w-full flex-1 truncate cursor-pointer border border-border/50 px-2.5 py-1.5 text-xs transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
                     render={<Link to="/settings" />}
                   >
                     <CalendarDays data-icon="inline-start" />
-                    {t('dashboard.cycle')}: {formatHeaderDate(cycle.start)} - {formatHeaderDate(cycle.end)}
+                    {t('dashboard.cycle')}: {formatHeaderDate(cycle.start)} -{' '}
+                    {formatHeaderDate(cycle.end)}
                   </Badge>
                   <CreateSubscriptionModal
                     trigger={
-                      <Button size="sm">
+                      <Button size="sm" className="shrink-0 whitespace-nowrap">
                         <Plus data-icon="inline-start" />
-                        {t('subscriptions.add')}
+                        <span className="sm:hidden">
+                          {t('subscriptions.addShort')}
+                        </span>
+                        <span className="hidden sm:inline">
+                          {t('subscriptions.add')}
+                        </span>
                       </Button>
                     }
                   />
                 </div>
               </div>
             )}
+            {!isDashboard && pageTitle && (
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                <h1 className="min-w-0 truncate text-lg font-semibold">
+                  {pageTitle}
+                </h1>
+                {isSubscriptions && (
+                  <CreateSubscriptionModal
+                    trigger={
+                      <Button size="sm" className="shrink-0 whitespace-nowrap">
+                        <Plus data-icon="inline-start" />
+                        <span>{t('subscriptions.addShort')}</span>
+                      </Button>
+                    }
+                  />
+                )}
+              </div>
+            )}
           </header>
-          <div className="p-4">{children}</div>
+          <div className="min-w-0 max-w-full p-4">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

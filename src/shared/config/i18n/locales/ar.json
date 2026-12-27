@@ -1,6 +1,79 @@
 {
   "brand": { "name": "SubTracker" },
-  "landing": { "subtitle": "تابع اشتراكاتك المتكررة ومصروفاتك ودفعاتك القادمة.", "getStarted": "ابدأ الآن" },
+  "landing": {
+    "subtitle": "تابع اشتراكاتك المتكررة ومصروفاتك ودفعاتك القادمة.",
+    "getStarted": "ابدأ الآن",
+    "menu": "فتح القائمة",
+    "eyebrow": "مصروفاتك المتكررة أصبحت أوضح",
+    "headline": "كل اشتراكاتك. في مكان واحد وبوضوح.",
+    "noCard": "ابدأ مجاناً · بدون ربط حسابك البنكي",
+    "nav": {
+      "features": "المميزات",
+      "howItWorks": "كيف يعمل",
+      "security": "الأمان"
+    },
+    "preview": {
+      "monthly": "الإجمالي الشهري",
+      "thisMonth": "هذا الشهر",
+      "progress": "دورة الفوترة",
+      "active": "نشط",
+      "paused": "متوقف · غير محسوب"
+    },
+    "features": {
+      "label": "مصمم لحياتك اليومية",
+      "title": "كن دائماً على اطلاع بكل دفعة متكررة.",
+      "body": "أدوات بسيطة تمنحك صورة أوضح عن إنفاقك.",
+      "currency": {
+        "title": "EGP و USD معاً",
+        "body": "تابع اشتراكاتك المحلية والدولية بالعملات التي تستخدمها فعلاً."
+      },
+      "reset": {
+        "title": "يوم التجديد الذي تختاره",
+        "body": "حدد يوم بداية دورتك الشهرية لتتوافق الإجماليات مع روتينك."
+      },
+      "status": {
+        "title": "حالات واضحة",
+        "body": "أوقف الاشتراك مع الاحتفاظ بسجله، ألغِه، أو احذفه نهائياً عند الانتهاء."
+      },
+      "insights": {
+        "title": "أيقونات وتحليلات",
+        "body": "أيقونات جاهزة وتقسيم حسب الفئة تجعل إنفاقك سهل القراءة."
+      }
+    },
+    "how": {
+      "label": "ثلاث خطوات بسيطة",
+      "title": "من تسجيل الدخول إلى الوضوح في دقائق.",
+      "body": "بدون جداول معقدة أو إعدادات كثيرة.",
+      "steps": {
+        "signIn": {
+          "title": "سجل الدخول بأمان",
+          "body": "استخدم Google أو GitHub لإنشاء مساحة عملك الخاصة."
+        },
+        "details": {
+          "title": "أضف تفاصيل الفوترة",
+          "body": "أدخل المبلغ والعملة والدورة ويوم الفوترة لكل اشتراك."
+        },
+        "analytics": {
+          "title": "تابع الصورة الكاملة",
+          "body": "شاهد الإجماليات والدفعات القادمة وتحليلات الفئات بسهولة."
+        }
+      }
+    },
+    "security": {
+      "title": "اشتراكاتك تظل ملكك.",
+      "body": "صُمم SubTracker مع التركيز على الخصوصية والبيانات الضرورية فقط.",
+      "points": {
+        "oauth": "Google و GitHub OAuth",
+        "bank": "بدون ربط بنكي",
+        "rls": "عزل Supabase RLS"
+      }
+    },
+    "bottom": {
+      "title": "اجعل إنفاقك المتكرر بسيطاً.",
+      "body": "ابدأ اليوم في بناء صورة أوضح لاشتراكاتك."
+    },
+    "footer": "شاهد المشروع على GitHub"
+  },
   "nav": {
     "home": "الرئيسية",
     "settings": "الإعدادات",
@@ -10,11 +83,16 @@
     "english": "الإنجليزية"
   },
   "auth": {
+    "welcome": "مرحباً بعودتك",
+    "subtitle": "سجل الدخول للمتابعة إلى مساحة عملك.",
+    "secure": "تسجيل دخول آمن",
     "signOut": "تسجيل الخروج",
     "error": "فشل تسجيل الدخول. حاول مرة أخرى.",
     "continueWith": "المتابعة باستخدام {{provider}}"
   },
   "settings": {
+    "title": "الإعدادات",
+    "subtitle": "أدر تفضيلات مساحة العمل وتفاصيل حسابك.",
     "defaultName": "مستخدم SubTracker",
     "defaultEmail": "لا يوجد بريد إلكتروني",
     "languages": { "en": "الإنجليزية", "ar": "العربية" },
@@ -40,8 +118,87 @@
       "notFound": "غير موجودة"
     }
   },
-  "dashboard": { "title": "لوحة التحكم", "subtitle": "نظرة واضحة على مصروفاتك المتكررة.", "monthlySpend": "المصروف الشهري", "active": "الاشتراكات النشطة", "activeLabel": "نشط", "paused": "متوقف", "canceled": "ملغى", "annualized": "السنوي المتوقع", "estimatedYearly": "الإجمالي السنوي المتوقع", "next": "القادم", "nextCharge": "الدفعة القادمة", "today": "اليوم", "inDays": "خلال {{days}} أيام", "noUpcoming": "لا توجد دفعات قادمة", "cycle": "الدورة", "cycleProgress": "تقدم دورة الفوترة", "done": "مكتمل", "daysLeft": "متبقي {{days}} أيام", "resetDay": "يوم التجديد: {{day}} من كل شهر", "change": "تغيير", "total": "الإجمالي", "subscriptionsCount": "اشتراكات", "assignCategories": "أضف فئات لمتابعة توزيع إنفاقك.", "categoryBreakdown": "الإنفاق حسب الفئة", "upcoming": "الدفعات القادمة", "viewAll": "عرض الكل", "totalNextSevenDays": "الإجمالي المستحق خلال 7 أيام", "quickInsights": "ملخص سريع", "highestSubscription": "أعلى اشتراك", "highestShare": "نسبة الإنفاق", "averagePerSub": "متوسط الاشتراك" },
-  "subscriptions": { "title": "الاشتراكات", "billingDetails": "تفاصيل الفوترة", "edit": "تعديل", "currency": "العملة", "subtitle": "اجمع كل دفعاتك المتكررة في مكان واحد.", "add": "إضافة اشتراك", "addAnother": "إضافة اشتراك آخر", "modalDescription": "أضف دفعة متكررة إلى متتبعك.", "iconAndName": "الأيقونة والاسم", "namePlaceholder": "مثال: Spotify، Netflix", "amountAndCurrency": "المبلغ والعملة", "billingCycle": "دورة الفوترة", "monthly": "شهري", "annual": "سنوي", "billingDayLabel": "يوم الفوترة", "categoryLabel": "الفئة", "startDate": "تاريخ البدء", "name": "اسم الاشتراك", "amount": "المبلغ", "save": "حفظ", "search": "ابحث عن اشتراك", "searchShort": "بحث...", "allCategories": "كل الفئات", "empty": "لا توجد اشتراكات مطابقة.", "month": "شهر", "billingDay": "اليوم {{day}}", "next": "القادم", "showing": "عرض {{count}} اشتراكات {{status}} · الإجمالي: EGP {{total}} / شهر", "sortLabel": "ترتيب", "sort": { "name": "الاسم", "price": "السعر", "next": "تاريخ الفوترة القادم" }, "actions": "إجراءات الاشتراك", "viewDetails": "عرض التفاصيل", "pause": "إيقاف", "resume": "استئناف", "delete": "حذف الاشتراك", "confirmDelete": "هل تريد حذف هذا الاشتراك نهائياً؟", "back": "العودة للاشتراكات", "lifetime": "إجمالي الإنفاق", "started": "بدأ في", "status": { "active": "نشط", "paused": "متوقف", "canceled": "ملغى" }, "interval": { "monthly": "شهري", "annual": "سنوي" } },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "نظرة واضحة على مصروفاتك المتكررة.",
+    "monthlySpend": "المصروف الشهري",
+    "active": "الاشتراكات النشطة",
+    "activeLabel": "نشط",
+    "paused": "متوقف",
+    "canceled": "ملغى",
+    "annualized": "السنوي المتوقع",
+    "estimatedYearly": "الإجمالي السنوي المتوقع",
+    "next": "القادم",
+    "nextCharge": "الدفعة القادمة",
+    "today": "اليوم",
+    "inDays": "خلال {{days}} أيام",
+    "noUpcoming": "لا توجد دفعات قادمة",
+    "cycle": "الدورة",
+    "cycleProgress": "تقدم دورة الفوترة",
+    "done": "مكتمل",
+    "daysLeft": "متبقي {{days}} أيام",
+    "resetDay": "يوم التجديد: {{day}} من كل شهر",
+    "change": "تغيير",
+    "total": "الإجمالي",
+    "subscriptionsCount": "اشتراكات",
+    "assignCategories": "أضف فئات لمتابعة توزيع إنفاقك.",
+    "categoryBreakdown": "الإنفاق حسب الفئة",
+    "upcoming": "الدفعات القادمة",
+    "viewAll": "عرض الكل",
+    "totalNextSevenDays": "الإجمالي المستحق خلال 7 أيام",
+    "quickInsights": "ملخص سريع",
+    "highestSubscription": "أعلى اشتراك",
+    "highestShare": "نسبة الإنفاق",
+    "averagePerSub": "متوسط الاشتراك"
+  },
+  "subscriptions": {
+    "title": "الاشتراكات",
+    "billingDetails": "تفاصيل الفوترة",
+    "edit": "تعديل",
+    "currency": "العملة",
+    "subtitle": "اجمع كل دفعاتك المتكررة في مكان واحد.",
+    "add": "إضافة اشتراك",
+    "addShort": "إضافة",
+    "addAnother": "إضافة اشتراك آخر",
+    "modalDescription": "أضف دفعة متكررة إلى متتبعك.",
+    "iconAndName": "الأيقونة والاسم",
+    "namePlaceholder": "مثال: Spotify، Netflix",
+    "amountAndCurrency": "المبلغ والعملة",
+    "billingCycle": "دورة الفوترة",
+    "monthly": "شهري",
+    "annual": "سنوي",
+    "billingDayLabel": "يوم الفوترة",
+    "categoryLabel": "الفئة",
+    "startDate": "تاريخ البدء",
+    "name": "اسم الاشتراك",
+    "amount": "المبلغ",
+    "save": "حفظ",
+    "search": "ابحث عن اشتراك",
+    "searchShort": "بحث...",
+    "allCategories": "كل الفئات",
+    "empty": "لا توجد اشتراكات مطابقة.",
+    "month": "شهر",
+    "billingDay": "اليوم {{day}}",
+    "next": "القادم",
+    "showing": "{{count}} {{status}} · الإجمالي: EGP {{total}}/شهر",
+    "sortLabel": "ترتيب",
+    "sort": {
+      "name": "الاسم",
+      "price": "السعر",
+      "next": "تاريخ الفوترة القادم"
+    },
+    "actions": "إجراءات الاشتراك",
+    "viewDetails": "عرض التفاصيل",
+    "pause": "إيقاف",
+    "resume": "استئناف",
+    "delete": "حذف الاشتراك",
+    "confirmDelete": "هل تريد حذف هذا الاشتراك نهائياً؟",
+    "back": "العودة للاشتراكات",
+    "lifetime": "إجمالي الإنفاق",
+    "started": "بدأ في",
+    "status": { "active": "نشط", "paused": "متوقف", "canceled": "ملغى" },
+    "interval": { "monthly": "شهري", "annual": "سنوي" }
+  },
   "errors": {
     "permission": "ليست لديك صلاحية لتنفيذ ذلك.",
     "authentication": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",

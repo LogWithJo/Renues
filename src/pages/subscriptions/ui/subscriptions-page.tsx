@@ -7,7 +7,6 @@ import {
   Play,
   Plus,
   Search,
-  Trash2,
 } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +21,13 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { Input } from '@/shared/ui/input';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuPortal,
+  DropdownMenuTrigger,
+} from '@/shared/ui/dropdown-menu';
 const daysBetween = (from: Date, to: Date) =>
   Math.max(0, Math.ceil((to.getTime() - from.getTime()) / 86_400_000));
 const money = (value: number) =>
@@ -84,23 +90,27 @@ export function SubscriptionsPage() {
   );
   const sortLabel = t(`subscriptions.sort.${sort}`);
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6 lg:px-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{t('subscriptions.title')}</h1>
-          <p className="text-muted-foreground">{t('subscriptions.subtitle')}</p>
+    <main className="mx-auto flex w-full max-w-full min-w-0 flex-col gap-6 px-4 pb-6 pt-3 sm:pt-6 lg:max-w-7xl lg:px-8">
+      <header className="flex min-w-0 flex-wrap items-end justify-between gap-4">
+        <div className="hidden min-w-0 sm:block">
+          <h1 className="truncate text-2xl font-semibold">
+            {t('subscriptions.title')}
+          </h1>
+          <p className="truncate text-muted-foreground">
+            {t('subscriptions.subtitle')}
+          </p>
         </div>
         <CreateSubscriptionModal
           trigger={
-            <Button>
+            <Button className="hidden sm:inline-flex">
               <Plus data-icon="inline-start" />
               {t('subscriptions.add')}
             </Button>
           }
         />
       </header>
-      <div className="flex flex-wrap items-center gap-2 border-b border-border/70 pb-4">
-        <div className="flex gap-2">
+      <div className="flex min-w-0 flex-col gap-2 border-b border-border/70 pb-4">
+        <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {(['active', 'paused', 'canceled'] as const).map((item) => (
             <Button
               key={item}
@@ -114,11 +124,11 @@ export function SubscriptionsPage() {
             </Button>
           ))}
         </div>
-        <div className="ms-auto flex items-center gap-2">
-          <div className="relative">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="relative min-w-0 flex-1">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
-              className="min-w-[220px] border-border/50 ps-9 pe-3 focus-visible:border-primary/50"
+              className="min-w-0 w-full border-border/50 ps-9 pe-3 focus-visible:border-primary/50"
               aria-label={t('subscriptions.search')}
               placeholder={t('subscriptions.searchShort')}
               value={query}
@@ -126,8 +136,13 @@ export function SubscriptionsPage() {
             />
           </div>
           <div className="relative">
-            <Button variant="outline" className="inline-flex items-center" onClick={() => setSortOpen(!sortOpen)}>
-              {t('subscriptions.sortLabel')}: {sortLabel}<ChevronDown className="ms-1.5 size-3.5 text-muted-foreground" />
+            <Button
+              variant="outline"
+              className="inline-flex shrink-0 items-center"
+              onClick={() => setSortOpen(!sortOpen)}
+            >
+              {t('subscriptions.sortLabel')}: {sortLabel}
+              <ChevronDown className="ms-1.5 size-3.5 text-muted-foreground" />
             </Button>
             {sortOpen && (
               <div className="absolute end-0 top-full z-10 mt-2 flex min-w-40 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-lg">
@@ -158,13 +173,16 @@ export function SubscriptionsPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((s) => {
             const Icon = iconFor(s.name);
             const payment = nextPayment(s);
             return (
-              <Card key={s.id} className="cursor-pointer rounded-xl border-border/70 transition-colors hover:border-primary/40">
-                <CardHeader className="flex flex-row items-start justify-between gap-3">
+              <Card
+                key={s.id}
+                className="[--card-spacing:--spacing(3.5)] sm:[--card-spacing:--spacing(5)] min-w-0 cursor-pointer rounded-xl border-border/70 transition-colors hover:border-primary/40"
+              >
+                <CardHeader className="flex min-w-0 flex-row items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span
                       className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${iconClassFor(s.name)}`}
@@ -177,85 +195,97 @@ export function SubscriptionsPage() {
                           {displayName(s.name)}
                         </Link>
                       </CardTitle>
-                      <Badge variant="secondary" className="mt-1 text-[11px] text-muted-foreground">
+                      <Badge
+                        variant="secondary"
+                        className="mt-1 text-[11px] text-muted-foreground"
+                      >
                         {s.category}
                       </Badge>
                     </div>
                   </div>
-                  <div className="relative">
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      aria-label={t('subscriptions.actions')}
-                      onClick={() => setMenu(menu === s.id ? null : s.id)}
+                  <div className="flex shrink-0 items-start gap-2">
+                    <p className="text-right text-base font-semibold tabular-nums sm:text-xl">
+                      {s.currency}{' '}
+                      {money(monthlyCost(s.amount, s.billing_interval))}
+                      <span className="block text-xs font-normal text-muted-foreground">
+                        / mo
+                      </span>
+                    </p>
+                    <DropdownMenu
+                      open={menu === s.id}
+                      onOpenChange={(open) => setMenu(open ? s.id : null)}
                     >
-                      <MoreHorizontal />
-                    </Button>
-                    {menu === s.id && (
-                      <div className="absolute end-0 top-full z-10 flex min-w-36 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-lg">
-                        <Button
-                          variant="ghost"
-                          className="justify-start"
-                          render={
-                            <Link
-                              to="/subscriptions/$id"
-                              params={{ id: s.id }}
-                            />
-                          }
-                        >
-                          {t('subscriptions.viewDetails')}
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          className="justify-start"
-                          onClick={() =>
-                            void update
-                              .mutateAsync({
+                      <DropdownMenuTrigger
+                        render={
+                          <Button
+                            size="icon-sm"
+                            variant="ghost"
+                            aria-label={t('subscriptions.actions')}
+                          />
+                        }
+                      >
+                        <MoreHorizontal />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuPortal>
+                        <DropdownMenuContent>
+                          <DropdownMenuItem
+                            render={
+                              <Link
+                                to="/subscriptions/$id"
+                                params={{ id: s.id }}
+                              />
+                            }
+                          >
+                            {t('subscriptions.viewDetails')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              void update.mutateAsync({
                                 id: s.id,
                                 input: {
                                   status:
                                     s.status === 'paused' ? 'active' : 'paused',
                                 },
                               })
-                              .then(() => setMenu(null))
-                          }
-                        >
-                          {s.status === 'paused'
-                            ? t('subscriptions.resume')
-                            : t('subscriptions.pause')}
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          className="justify-start text-destructive"
-                          onClick={() => {
-                            if (
-                              window.confirm(t('subscriptions.confirmDelete'))
-                            )
-                              void remove
-                                .mutateAsync(s.id)
-                                .then(() => setMenu(null));
-                          }}
-                        >
-                          <Trash2 data-icon="inline-start" />
-                          {t('subscriptions.delete')}
-                        </Button>
-                      </div>
-                    )}
+                            }
+                          >
+                            {s.status === 'paused'
+                              ? t('subscriptions.resume')
+                              : t('subscriptions.pause')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            className="text-destructive"
+                            onClick={() => {
+                              if (
+                                window.confirm(t('subscriptions.confirmDelete'))
+                              )
+                                void remove.mutateAsync(s.id);
+                            }}
+                          >
+                            {t('subscriptions.delete')}
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenuPortal>
+                    </DropdownMenu>
                   </div>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  <p className="text-xl font-semibold tabular-nums">
-                    {s.currency}{' '}
-                    {money(monthlyCost(s.amount, s.billing_interval))}{' '}
-                    <span className="text-sm font-normal text-muted-foreground">
-                      / {t('subscriptions.month')}
-                    </span>
-                  </p>
-                  <div className="flex items-center justify-between border-t pt-3 text-sm">
+                <CardContent className="min-w-0 pt-0">
+                  <div className="flex min-w-0 items-center justify-between gap-2 border-t pt-3 text-sm">
                     <span className="text-muted-foreground">
                       {t('subscriptions.next')}
                     </span>
-                    <Badge variant="secondary">
+                    <Badge
+                      variant={
+                        daysBetween(today, payment) <= 7
+                          ? 'outline'
+                          : 'secondary'
+                      }
+                      className={
+                        daysBetween(today, payment) <= 7
+                          ? 'border-primary/30 bg-primary/10 text-primary'
+                          : ''
+                      }
+                    >
                       {dateLabel(payment)} ·{' '}
                       {t('dashboard.inDays', {
                         days: daysBetween(today, payment),
@@ -268,10 +298,14 @@ export function SubscriptionsPage() {
           })}
           <CreateSubscriptionModal
             trigger={
-              <Card className="flex min-h-56 cursor-pointer items-center justify-center rounded-xl border border-dashed border-border/70 bg-transparent transition-colors hover:border-primary/40 hover:bg-primary/[0.03]">
+              <Card className="hidden min-h-56 cursor-pointer items-center justify-center rounded-xl border border-dashed border-border/70 bg-transparent transition-colors hover:border-primary/40 hover:bg-primary/[0.03] sm:flex">
                 <CardContent className="flex flex-col items-center gap-2 text-center text-muted-foreground">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-primary"><Plus /></span>
-                  <span className="text-sm font-medium">{t('subscriptions.addAnother')}</span>
+                  <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-primary">
+                    <Plus />
+                  </span>
+                  <span className="text-sm font-medium">
+                    {t('subscriptions.addAnother')}
+                  </span>
                 </CardContent>
               </Card>
             }

@@ -1,9 +1,4 @@
-import {
-  ArrowUpRight,
-  Film,
-  Link as LinkIcon,
-  Music,
-} from 'lucide-react';
+import { ArrowUpRight, Film, Link as LinkIcon, Music } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import {
@@ -64,7 +59,9 @@ function CategoryDonut({
     >
       <div className="flex size-32 flex-col items-center justify-center rounded-full bg-card text-center">
         <span className="text-xs text-muted-foreground">{label}</span>
-        <span className="text-lg font-semibold">{currency} {money(total)}</span>
+        <span className="text-lg font-semibold">
+          {currency} {money(total)}
+        </span>
       </div>
     </div>
   );
@@ -100,11 +97,26 @@ export function DashboardPage() {
   const nextDue = firstPayment
     ? active
         .filter((s) => nextPayment(s).getTime() === firstPayment.getTime())
-        .reduce((sum, s) => sum + convertCurrency(s.amount, s.currency, displayCurrency, exchangeRate), 0)
+        .reduce(
+          (sum, s) =>
+            sum +
+            convertCurrency(
+              s.amount,
+              s.currency,
+              displayCurrency,
+              exchangeRate,
+            ),
+          0,
+        )
     : 0;
   const totalNextSevenDays = active
     .filter((s) => daysBetween(today, nextPayment(s)) <= 7)
-    .reduce((sum, s) => sum + convertCurrency(s.amount, s.currency, displayCurrency, exchangeRate), 0);
+    .reduce(
+      (sum, s) =>
+        sum +
+        convertCurrency(s.amount, s.currency, displayCurrency, exchangeRate),
+      0,
+    );
   const cycleTotalDays = Math.max(1, daysBetween(cycle.start, cycle.end));
   const cyclePercent = Math.round(
     (Math.min(cycleTotalDays, daysBetween(cycle.start, today)) /
@@ -127,12 +139,12 @@ export function DashboardPage() {
     ),
   );
   const highest = [...active].sort(
-    (a, b) =>
-      convertedMonthlyCost(b) - convertedMonthlyCost(a),
+    (a, b) => convertedMonthlyCost(b) - convertedMonthlyCost(a),
   )[0];
-  const highestShare = highest && monthlySpend
-    ? ((convertedMonthlyCost(highest) / monthlySpend) * 100).toFixed(0)
-    : '0';
+  const highestShare =
+    highest && monthlySpend
+      ? ((convertedMonthlyCost(highest) / monthlySpend) * 100).toFixed(0)
+      : '0';
   const paymentIcon = (name: string) =>
     /spotify/i.test(name) ? Music : /netflix/i.test(name) ? Film : LinkIcon;
   const paymentIconClass = (name: string) =>
@@ -142,13 +154,13 @@ export function DashboardPage() {
         ? 'bg-destructive/10 text-destructive'
         : 'bg-secondary text-muted-foreground';
   return (
-    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-6 lg:px-8">
+    <main className="mx-auto flex w-full max-w-full min-w-0 flex-col gap-6 overflow-x-hidden px-4 py-6 lg:max-w-7xl lg:px-8">
       {isLoading ? (
         <p>{t('states.loading')}</p>
       ) : (
         <>
-          <section className="grid gap-4 md:grid-cols-3">
-            <Card className="rounded-xl border-primary/20 bg-primary/[0.03]">
+          <section className="grid w-full max-w-full min-w-0 grid-cols-2 gap-3 lg:grid-cols-3">
+            <Card className="[--card-spacing:--spacing(4)] sm:[--card-spacing:--spacing(6)] col-span-2 w-full max-w-full min-w-0 rounded-xl border-primary/20 bg-primary/[0.03] lg:col-span-1">
               <CardHeader className="flex flex-row items-start justify-between">
                 <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('dashboard.monthlySpend')}
@@ -156,7 +168,7 @@ export function DashboardPage() {
                 <span className="text-muted-foreground">EGP</span>
               </CardHeader>
               <CardContent>
-                <p className="text-4xl font-semibold tracking-tight tabular-nums">
+                <p className="truncate text-lg font-semibold tracking-tight tabular-nums sm:text-3xl">
                   {displayCurrency} {money(monthlySpend)}
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
@@ -166,7 +178,7 @@ export function DashboardPage() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="rounded-xl border-border/70">
+            <Card className="[--card-spacing:--spacing(4)] sm:[--card-spacing:--spacing(6)] col-span-1 w-full max-w-full min-w-0 rounded-xl border-border/70">
               <CardHeader className="flex flex-row items-start justify-between">
                 <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('dashboard.active')}
@@ -174,7 +186,7 @@ export function DashboardPage() {
                 <span className="text-muted-foreground">#</span>
               </CardHeader>
               <CardContent>
-                <p className="text-4xl font-semibold tracking-tight tabular-nums">
+                <p className="truncate text-lg font-semibold tracking-tight tabular-nums sm:text-3xl">
                   {active.length}{' '}
                   <span className="text-base font-medium text-muted-foreground">
                     {t('dashboard.activeLabel')}
@@ -186,7 +198,7 @@ export function DashboardPage() {
                 </p>
               </CardContent>
             </Card>
-            <Card className="rounded-xl border-border/70">
+            <Card className="[--card-spacing:--spacing(4)] sm:[--card-spacing:--spacing(6)] col-span-1 w-full max-w-full min-w-0 rounded-xl border-border/70">
               <CardHeader className="flex flex-row items-start justify-between">
                 <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('dashboard.annualized')}
@@ -194,7 +206,7 @@ export function DashboardPage() {
                 <ArrowUpRight className="text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <p className="text-4xl font-semibold tracking-tight tabular-nums">
+                <p className="truncate text-lg font-semibold tracking-tight tabular-nums sm:text-3xl">
                   EGP {money(annualized)}
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
@@ -203,10 +215,10 @@ export function DashboardPage() {
               </CardContent>
             </Card>
           </section>
-          <section className="grid items-stretch gap-4 lg:grid-cols-[3fr_2fr]">
+          <section className="grid w-full max-w-full min-w-0 items-stretch gap-4 lg:grid-cols-[3fr_2fr]">
             <div className="flex flex-col gap-4">
-              <Card className="rounded-xl border-border/70">
-                <CardHeader className="flex flex-row items-center justify-between">
+              <Card className="w-full max-w-full min-w-0 rounded-xl border-border/70">
+                <CardHeader className="flex flex-wrap items-center justify-between gap-2">
                   <CardTitle>{t('dashboard.cycleProgress')}</CardTitle>
                   <Badge variant="secondary">
                     {cyclePercent}% {t('dashboard.done')} ·{' '}
@@ -216,16 +228,22 @@ export function DashboardPage() {
                   </Badge>
                 </CardHeader>
                 <CardContent>
-                  <div className="relative h-2.5 rounded-full bg-secondary">
+                  <div className="relative h-2.5 max-w-full overflow-hidden rounded-full bg-secondary">
                     <div
                       className="h-2.5 rounded-full bg-primary transition-all"
                       style={{ width: `${cyclePercent}%` }}
                     />
-                    <span aria-hidden="true" className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)] ring-2 ring-background" style={{ left: `${cyclePercent}%` }} />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)] ring-2 ring-background"
+                      style={{ left: `${cyclePercent}%` }}
+                    />
                   </div>
                   <div className="mt-3 flex justify-between text-xs text-muted-foreground">
                     <span>{formatDate(cycle.start)}</span>
-                    <span className="text-primary/80">{t('dashboard.today')} · {formatDate(today)}</span>
+                    <span className="text-primary/80">
+                      {t('dashboard.today')} · {formatDate(today)}
+                    </span>
                     <span>{formatDate(cycle.end)}</span>
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t pt-4 text-xs">
@@ -241,7 +259,7 @@ export function DashboardPage() {
                   </div>
                 </CardContent>
               </Card>
-              <Card className="rounded-xl border-border/70">
+              <Card className="w-full max-w-full min-w-0 rounded-xl border-border/70">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle>{t('dashboard.categoryBreakdown')}</CardTitle>
                 </CardHeader>
@@ -270,9 +288,10 @@ export function DashboardPage() {
                               <span className="font-medium">{name}</span>
                               <span className="text-muted-foreground">
                                 {monthlySpend
-                                  ? ((details.amount / monthlySpend) * 100).toFixed(
-                                      0,
-                                    )
+                                  ? (
+                                      (details.amount / monthlySpend) *
+                                      100
+                                    ).toFixed(0)
                                   : 0}
                                 %
                               </span>
@@ -292,7 +311,10 @@ export function DashboardPage() {
                     )}
                     {categories.length === 1 &&
                       categories[0][0] === 'Other' && (
-                        <Link className="text-xs font-medium text-primary hover:underline" to="/subscriptions">
+                        <Link
+                          className="text-xs font-medium text-primary hover:underline"
+                          to="/subscriptions"
+                        >
                           {t('dashboard.assignCategories')}
                           {' →'}
                         </Link>
@@ -387,12 +409,19 @@ export function DashboardPage() {
                       {t('dashboard.averagePerSub')}
                     </span>
                     <span className="font-medium">
-                      {displayCurrency} {money(active.length ? monthlySpend / active.length : 0)}
+                      {displayCurrency}{' '}
+                      {money(active.length ? monthlySpend / active.length : 0)}
                     </span>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <span className="text-muted-foreground">{t('dashboard.nextCharge')}</span>
-                    <span className="font-medium tabular-nums">{firstPayment ? `${formatDate(firstPayment)} · ${displayCurrency} ${money(nextDue)}` : t('dashboard.noUpcoming')}</span>
+                    <span className="text-muted-foreground">
+                      {t('dashboard.nextCharge')}
+                    </span>
+                    <span className="font-medium tabular-nums">
+                      {firstPayment
+                        ? `${formatDate(firstPayment)} · ${displayCurrency} ${money(nextDue)}`
+                        : t('dashboard.noUpcoming')}
+                    </span>
                   </div>
                 </CardContent>
               </Card>

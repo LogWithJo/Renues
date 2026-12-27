@@ -4,10 +4,10 @@
 @import '@fontsource-variable/inter';
 
 @import '@fontsource-variable/cairo';
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/space-grotesk";
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 
 :root:lang(ar) body {
   font-family: 'Cairo Variable', sans-serif;
@@ -98,10 +98,8 @@ body {
 }
 .landing-page {
   max-width: none;
-  background-image: linear-gradient(
-      oklch(0.05 0.02 230 / 72%),
-      oklch(0.05 0.02 230 / 72%)
-    ),
+  background-image:
+    linear-gradient(oklch(0.05 0.02 230 / 72%), oklch(0.05 0.02 230 / 72%)),
     url('/money.jpeg');
   background-position: center;
   background-size: cover;
@@ -166,5 +164,9 @@ a {
   }
   html {
     @apply font-sans;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
   }
 }
