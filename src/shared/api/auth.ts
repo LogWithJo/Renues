@@ -1,4 +1,5 @@
 import type { AuthProvider } from '../config/auth';
+import { env } from '../config/env';
 import { supabase } from './supabase';
 
 export async function getAuthenticatedUser() {
@@ -29,6 +30,18 @@ export async function signInWith(
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
     options: { redirectTo: url.href },
+  });
+  if (error) throw error;
+}
+
+export async function signInAsRecruiter() {
+  if (!supabase) throw new Error('Supabase is not configured');
+  if (!env.VITE_RECRUITER_EMAIL || !env.VITE_RECRUITER_PASSWORD) {
+    throw new Error('Recruiter credentials are not configured');
+  }
+  const { error } = await supabase.auth.signInWithPassword({
+    email: env.VITE_RECRUITER_EMAIL,
+    password: env.VITE_RECRUITER_PASSWORD,
   });
   if (error) throw error;
 }

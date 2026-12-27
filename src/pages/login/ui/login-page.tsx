@@ -7,12 +7,12 @@ import {
   LogIn,
   ShieldCheck,
 } from 'lucide-react';
-import { signInWith } from '@/shared/api/auth';
+import { signInAsRecruiter, signInWith } from '@/shared/api/auth';
 import { authProviders, type AuthProvider } from '@/shared/config/auth';
 import { Alert, AlertDescription } from '@/shared/ui/alert';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/card';
-import { useSearch } from '@tanstack/react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 
 const names: Record<AuthProvider, string> = {
   google: 'Google',
@@ -26,6 +26,7 @@ const providerIcons = {
 
 export function LoginPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { redirect, error, error_code, error_description } = useSearch({
     from: '/login',
   }) as {
@@ -37,6 +38,20 @@ export function LoginPage() {
   const [failed, setFailed] = useState(
     Boolean(error || error_code || error_description),
   );
+  const [recruiterSigningIn, setRecruiterSigningIn] = useState(false);
+
+  const handleRecruiterSignIn = async () => {
+    setFailed(false);
+    setRecruiterSigningIn(true);
+    try {
+      await signInAsRecruiter();
+      await navigate({ href: redirect ?? '/dashboard' });
+    } catch {
+      setFailed(true);
+    } finally {
+      setRecruiterSigningIn(false);
+    }
+  };
 
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-background px-4 py-10">
@@ -84,6 +99,23 @@ export function LoginPage() {
               </Button>
             );
           })}
+          <Button
+            variant="secondary"
+            size="lg"
+            className="w-full justify-between"
+            disabled={recruiterSigningIn}
+            onClick={() => {
+              void handleRecruiterSignIn();
+            }}
+          >
+            <span className="inline-flex items-center gap-3">
+              <CircleUserRound data-icon="inline-start" />
+              {recruiterSigningIn
+                ? t('states.loading')
+                : t('auth.recruiterSignIn')}
+            </span>
+            <ArrowRight data-icon="inline-end" />
+          </Button>
           <div className="mt-5 flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <ShieldCheck className="text-primary" />
             {t('auth.secure')}

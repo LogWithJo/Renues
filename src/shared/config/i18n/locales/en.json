@@ -5,7 +5,7 @@
     "getStarted": "Get started",
     "menu": "Open menu",
     "eyebrow": "Your recurring spend, finally clear",
-    "headline": "Every subscription. One calm, clear view.",
+    "headline": "Track every recurring subscription in EGP and USD.",
     "noCard": "Free to start · No bank account linking",
     "nav": {
       "features": "Features",
@@ -88,6 +88,7 @@
     "secure": "Secure sign in",
     "signOut": "Signout",
     "error": "Sign-in failed. Please try again.",
+    "recruiterSignIn": "Sign in as recruiter",
     "continueWith": "Continue with {{provider}}"
   },
   "settings": {
