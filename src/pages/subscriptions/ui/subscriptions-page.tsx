@@ -109,7 +109,7 @@ export function SubscriptionsPage() {
           }
         />
       </header>
-      <div className="flex min-w-0 flex-col gap-2 border-b border-border/70 pb-4">
+      <div className="flex min-w-0 flex-col gap-3 border-b border-border/70 pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {(['active', 'paused', 'canceled'] as const).map((item) => (
             <Button
@@ -124,11 +124,11 @@ export function SubscriptionsPage() {
             </Button>
           ))}
         </div>
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 lg:shrink-0">
           <div className="relative min-w-0 flex-1">
             <Search className="absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
-              className="min-w-0 w-full border-border/50 ps-9 pe-3 focus-visible:border-primary/50"
+              className="min-w-0 w-full border-border/50 ps-9 pe-3 focus-visible:border-primary/50 lg:w-64"
               aria-label={t('subscriptions.search')}
               placeholder={t('subscriptions.searchShort')}
               value={query}
@@ -180,7 +180,7 @@ export function SubscriptionsPage() {
             return (
               <Card
                 key={s.id}
-                className="[--card-spacing:--spacing(3.5)] sm:[--card-spacing:--spacing(5)] min-w-0 cursor-pointer rounded-xl border-border/70 transition-colors hover:border-primary/40"
+                className="[--card-spacing:--spacing(3.5)] sm:[--card-spacing:--spacing(4)] min-w-0 cursor-pointer gap-4 rounded-xl border-border/70 transition-colors hover:border-primary/40"
               >
                 <CardHeader className="flex min-w-0 flex-row items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -298,7 +298,7 @@ export function SubscriptionsPage() {
           })}
           <CreateSubscriptionModal
             trigger={
-              <Card className="hidden min-h-56 cursor-pointer items-center justify-center rounded-xl border border-dashed border-border/70 bg-transparent transition-colors hover:border-primary/40 hover:bg-primary/[0.03] sm:flex">
+              <Card className="hidden min-h-[116px] cursor-pointer items-center justify-center rounded-xl border border-dashed border-border/70 bg-transparent transition-colors hover:border-primary/40 hover:bg-primary/[0.03] sm:flex">
                 <CardContent className="flex flex-col items-center gap-2 text-center text-muted-foreground">
                   <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-primary">
                     <Plus />

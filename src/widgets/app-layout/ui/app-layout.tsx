@@ -197,7 +197,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   </Badge>
                   <CreateSubscriptionModal
                     trigger={
-                      <Button size="sm" className="shrink-0 whitespace-nowrap">
+                      <Button
+                        size="sm"
+                        className="shrink-0 whitespace-nowrap sm:hidden"
+                      >
                         <Plus data-icon="inline-start" />
                         <span className="sm:hidden">
                           {t('subscriptions.addShort')}
