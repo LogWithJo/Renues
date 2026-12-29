@@ -25,7 +25,7 @@ export async function signInWith(
   redirect = '/dashboard',
 ) {
   if (!supabase) throw new Error('Supabase is not configured');
-  const url = new URL('/login', window.location.origin);
+  const url = new URL(redirect, window.location.origin);
   url.searchParams.set('redirect', redirect);
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
