@@ -48,7 +48,7 @@ function CategoryDonut({
     ? segments
         .map(
           (segment, index) =>
-            `${index === 0 ? 'var(--primary)' : `var(--chart-${(index % 5) + 1})`} ${segment.start}% ${segment.start + segment.value}%`,
+            `var(--chart-${((index + 1) % 5) + 1}) ${segment.start}% ${segment.start + segment.value}%`,
         )
         .join(', ')
     : 'var(--muted) 0% 100%';
@@ -149,7 +149,7 @@ export function DashboardPage() {
     /spotify/i.test(name) ? Music : /netflix/i.test(name) ? Film : LinkIcon;
   const paymentIconClass = (name: string) =>
     /spotify/i.test(name)
-      ? 'bg-primary/10 text-primary'
+      ? 'bg-(--chart-2)/10 text-(--chart-2)'
       : /netflix/i.test(name)
         ? 'bg-destructive/10 text-destructive'
         : 'bg-secondary text-muted-foreground';
@@ -165,7 +165,7 @@ export function DashboardPage() {
                 <CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                   {t('dashboard.monthlySpend')}
                 </CardTitle>
-                <span className="text-muted-foreground">EGP</span>
+                <span className="text-muted-foreground">{displayCurrency}</span>
               </CardHeader>
               <CardContent>
                 <p className="truncate text-lg font-semibold tracking-tight tabular-nums sm:text-3xl">
@@ -173,7 +173,7 @@ export function DashboardPage() {
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
                   {firstPayment
-                    ? `${t('dashboard.next')}: EGP ${money(nextDue)} ${t('dashboard.inDays', { days: daysBetween(today, firstPayment) })}`
+                    ? `${t('dashboard.next')}: ${displayCurrency} ${money(nextDue)} ${t('dashboard.inDays', { days: daysBetween(today, firstPayment) })}`
                     : t('dashboard.noUpcoming')}
                 </p>
               </CardContent>
@@ -207,7 +207,7 @@ export function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <p className="truncate text-lg font-semibold tracking-tight tabular-nums sm:text-3xl">
-                  EGP {money(annualized)}
+                  {displayCurrency} {money(annualized)}
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
                   {t('dashboard.estimatedYearly')}
@@ -228,20 +228,20 @@ export function DashboardPage() {
                   </Badge>
                 </CardHeader>
                 <CardContent>
-                  <div className="relative h-2.5 max-w-full overflow-hidden rounded-full bg-secondary">
+                  <div className="relative h-2.5 max-w-full overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-2.5 rounded-full bg-primary transition-all"
+                      className="h-2.5 rounded-full bg-(--chart-2) transition-all"
                       style={{ width: `${cyclePercent}%` }}
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)] ring-2 ring-background"
+                      className="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-2) shadow-[0_0_10px_var(--chart-2)] ring-2 ring-background"
                       style={{ left: `${cyclePercent}%` }}
                     />
                   </div>
                   <div className="mt-3 flex justify-between text-xs text-muted-foreground">
                     <span>{formatDate(cycle.start)}</span>
-                    <span className="text-primary/80">
+                    <span className="text-(--chart-2)">
                       {t('dashboard.today')} · {formatDate(today)}
                     </span>
                     <span>{formatDate(cycle.end)}</span>
@@ -280,7 +280,7 @@ export function DashboardPage() {
                           <span
                             className="size-2.5 shrink-0 rounded-full"
                             style={{
-                              backgroundColor: `var(--chart-${(index % 5) + 1})`,
+                              backgroundColor: `var(--chart-${((index + 1) % 5) + 1})`,
                             }}
                           />
                           <div className="min-w-0 flex-1">
@@ -298,7 +298,7 @@ export function DashboardPage() {
                             </div>
                             <p className="text-xs text-muted-foreground">
                               {details.count}{' '}
-                              {t('dashboard.subscriptionsCount')} · EGP{' '}
+                              {t('dashboard.subscriptionsCount')} ·{' '}
                               {displayCurrency} {money(details.amount)}
                             </p>
                           </div>

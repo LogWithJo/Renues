@@ -49,12 +49,6 @@ const iconFor = (name: string) =>
       : /youtube/i.test(name)
         ? Play
         : Music;
-const iconClassFor = (name: string) =>
-  /spotify/i.test(name)
-    ? 'bg-primary/10 text-primary'
-    : /netflix|youtube/i.test(name)
-      ? 'bg-destructive/10 text-destructive'
-      : 'bg-secondary text-muted-foreground';
 export function SubscriptionsPage() {
   const { t } = useTranslation();
   const { data = [], isLoading } = useSubscriptions();
@@ -184,9 +178,7 @@ export function SubscriptionsPage() {
               >
                 <CardHeader className="flex min-w-0 flex-row items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span
-                      className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${iconClassFor(s.name)}`}
-                    >
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-(--chart-2)/10 text-(--chart-2)">
                       <Icon />
                     </span>
                     <div className="min-w-0">
@@ -208,7 +200,7 @@ export function SubscriptionsPage() {
                       {s.currency}{' '}
                       {money(monthlyCost(s.amount, s.billing_interval))}
                       <span className="block text-xs font-normal text-muted-foreground">
-                        / mo
+                        / {t('subscriptions.monthShort')}
                       </span>
                     </p>
                     <DropdownMenu
@@ -282,7 +274,7 @@ export function SubscriptionsPage() {
                       }
                       className={
                         daysBetween(today, payment) <= 7
-                          ? 'border-primary/30 bg-primary/10 text-primary'
+                          ? 'border-border bg-muted text-muted-foreground'
                           : ''
                       }
                     >

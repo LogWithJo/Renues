@@ -1,5 +1,5 @@
 {
-  "brand": { "name": "SubTracker" },
+  "brand": { "name": "Renue", "description": "الإنفاق المتكرر" },
   "landing": {
     "subtitle": "تابع اشتراكاتك المتكررة ومصروفاتك ودفعاتك القادمة.",
     "getStarted": "ابدأ الآن",
@@ -179,6 +179,7 @@
     "allCategories": "كل الفئات",
     "empty": "لا توجد اشتراكات مطابقة.",
     "month": "شهر",
+    "monthShort": "شهر",
     "billingDay": "اليوم {{day}}",
     "next": "القادم",
     "showing": "{{count}} {{status}} · الإجمالي: EGP {{total}}/شهر",

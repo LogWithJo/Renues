@@ -7,6 +7,7 @@ import {
   Home,
   LogOut,
   Plus,
+  RefreshCw,
   Settings,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -60,15 +61,15 @@ function AppSidebar() {
       className="border-sidebar-border/60 bg-sidebar"
     >
       <div className="flex h-16 items-center gap-3 border-b border-sidebar-border/60 px-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground shadow-sm group-data-[collapsible=icon]:size-8">
-          S
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm group-data-[collapsible=icon]:size-8">
+          <RefreshCw aria-hidden="true" className="size-4" />
         </div>
         <div className="min-w-0 group-data-[collapsible=icon]:hidden">
           <p className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
             {t('brand.name')}
           </p>
           <p className="truncate text-xs text-sidebar-foreground/60">
-            Workspace
+            {t('brand.description')}
           </p>
         </div>
       </div>

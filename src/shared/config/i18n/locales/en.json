@@ -1,5 +1,5 @@
 {
-  "brand": { "name": "SubTracker" },
+  "brand": { "name": "Renue", "description": "Recurring Spend" },
   "landing": {
     "subtitle": "Track recurring subscriptions, monthly spend, and upcoming payments.",
     "getStarted": "Get started",
@@ -179,6 +179,7 @@
     "allCategories": "All categories",
     "empty": "No subscriptions match this view.",
     "month": "month",
+    "monthShort": "mo",
     "billingDay": "Day {{day}}",
     "next": "Next",
     "showing": "{{count}} {{status}} · Total: EGP {{total}}/mo",
